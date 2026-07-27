@@ -1,69 +1,69 @@
-# 📦 E-Commerce Supply Chain: Prediksi Risiko Keterlambatan Pengiriman
+# 📦 E-Commerce Supply Chain: Late Delivery Risk Prediction
 
-Proyek ini bertujuan untuk membangun *Machine Learning Pipeline* yang dapat memprediksi risiko keterlambatan pengiriman barang (*Late Delivery Risk*) pada operasi rantai pasok (*supply chain*) E-Commerce. 
+This project aims to build a Machine Learning Pipeline capable of predicting the Late Delivery Risk in E-Commerce supply chain operations. 
 
-Model prediktif yang dibangun diharapkan dapat membantu perusahaan mengidentifikasi pesanan mana yang berisiko terlambat, sehingga tindakan preventif dapat dilakukan untuk menjaga kepuasan pelanggan.
-
----
-
-## 📂 Struktur Repositori
-
-Repositori ini terdiri dari dua *notebook* utama yang memisahkan antara tahap eksplorasi analitik dan tahap pemodelan komputasional:
-
-*   **`01_eda.ipynb`**: *Notebook* untuk **Exploratory Data Analysis (EDA)**. Berisi pemuatan data, statistik deskriptif, pengecekan tipe data, serta visualisasi distribusi variabel target dan atribut numerik utama.
-*   **`02_pipeline.ipynb`**: *Notebook* untuk **Machine Learning Pipeline**. Skrip *end-to-end* yang bersih dan terstruktur untuk memproses data dari mentah hingga menjadi model prediktif, lengkap dengan metrik evaluasi dan analisis fitur penting (*Feature Importance*).
+The predictive model is designed to help the company identify which orders are at risk of being delayed, enabling preventive actions to maintain customer satisfaction.
 
 ---
 
-## 🛠️ Alur Kerja (Machine Learning Pipeline)
+## 📂 Repository Structure
 
-*Pipeline* yang dibangun dalam `02_pipeline.ipynb` mencakup tahapan *best practices* berikut:
+This repository consists of two main notebooks that separate the exploratory analytics phase from the computational modeling phase:
 
-1.  **Data Cleaning & Feature Selection**: Menghapus 23 kolom yang mengandung data pribadi (PII), redundan, *zero-variance*, dan *data leakage* (kebocoran data masa depan).
-2.  **Imputasi Missing Values**: Mengisi data yang kosong menggunakan median (numerik) dan modus (kategorik).
-3.  **Rare Category Grouping**: Mencegah ledakan dimensi (*curse of dimensionality*) dengan mengelompokkan kota (*Customer City* & *Order City*) di luar top 100 menjadi kategori 'Other'.
-4.  **Categorical Encoding**: Menerapkan *Label Encoding* untuk fitur berkardinalitas tinggi (>10 unik) dan *One-Hot Encoding* untuk sisanya.
-5.  **Scaling & Normalization**: Menggunakan pendekatan komparatif antara *Min-Max Scaler* dan *Z-Score Standardization*.
-6.  **Modeling**: Melatih algoritma **Random Forest Classifier** dengan penyesuaian parameter untuk menangani data yang sedikit tidak seimbang (*imbalanced*).
-7.  **Evaluation**: Mengevaluasi model menggunakan metrik F1-Score, AUC-ROC, Accuracy, Precision, dan Recall.
+*   **`01_eda.ipynb`**: Notebook for **Exploratory Data Analysis (EDA)**. It covers data loading, descriptive statistics, data type checks, and visualizations of the target variable distribution and key numerical attributes.
+*   **`02_pipeline.ipynb`**: Notebook for the **Machine Learning Pipeline**. A clean and structured end-to-end script to process raw data into a predictive model, complete with evaluation metrics and Feature Importance diagnostics.
 
 ---
 
-## 📊 Hasil dan Evaluasi Model
+## 🛠️ Workflow (Machine Learning Pipeline)
 
-Berdasarkan hasil perbandingan, normalisasi dengan *Min-Max* maupun *Z-Score* memberikan performa yang identik pada model Random Forest.
+The pipeline built in `02_pipeline.ipynb` incorporates the following industry best practices:
 
-**Metrik Performa:**
+1.  **Data Cleaning & Feature Selection**: Removed 23 problematic columns containing Personally Identifiable Information (PII), redundant features, zero-variance features, and variables causing data leakage.
+2.  **Missing Values Imputation**: Handled missing data by imputing the median (for numerical features) and the mode (for categorical features).
+3.  **Rare Category Grouping**: Prevented the curse of dimensionality by grouping locations (*Customer City* & *Order City*) outside the top 100 into an 'Other' category.
+4.  **Categorical Encoding**: Applied *Label Encoding* for high-cardinality features (>10 unique values) and *One-Hot Encoding* for the remaining categorical features.
+5.  **Scaling & Normalization**: Implemented a comparative approach evaluating both *Min-Max Scaler* and *Z-Score Standardization*.
+6.  **Modeling**: Trained a **Random Forest Classifier** algorithm with tuned hyperparameters to properly handle slightly imbalanced data.
+7.  **Evaluation**: Assessed model performance using F1-Score, AUC-ROC, Accuracy, Precision, and Recall metrics.
+
+---
+
+## 📊 Model Results and Evaluation
+
+Based on the comparison, normalization using either *Min-Max* or *Z-Score* yielded identical performance on the Random Forest model.
+
+**Performance Metrics:**
 *   **F1-Score**: ~0.69
 *   **AUC-ROC**: ~0.80
 *   **Accuracy**: ~0.71
 
-**Faktor Utama Penentu Keterlambatan (Feature Importance):**
-Berdasarkan hasil diagnostik model, atribut yang paling memengaruhi keterlambatan pengiriman adalah:
+**Key Drivers of Delay (Feature Importance):**
+Model diagnostics revealed that the attributes most heavily influencing delivery delays are:
 1.  *Days for shipment (scheduled)*
-2.  *Shipping Mode* (terutama pengiriman standar)
-3.  Lokasi geografis (*Latitude/Longitude*)
+2.  *Shipping Mode* (particularly Standard Class)
+3.  Geographic factors (*Latitude/Longitude*)
 
 ---
 
-## 💻 Cara Menggunakan Repositori Ini
+## 💻 How to Use This Repository
 
-1.  *Clone* repositori ini ke komputer lokal Anda:
+1.  Clone this repository to your local machine:
     ```bash
-    git clone [https://github.com/username-anda/nama-repo-anda.git](https://github.com/username-anda/nama-repo-anda.git)
+    git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
     ```
-2.  Pastikan Anda memiliki *dataset* **DataCo Supply Chain Dataset**. Jika menggunakan Google Colab, sesuaikan `data_path` pada bagian `CONFIG` di dalam *notebook* agar mengarah ke lokasi file CSV Anda.
-3.  Instal *library* Python yang dibutuhkan:
+2.  Ensure you have the **DataCo Supply Chain Dataset**. If you are using Google Colab, adjust the `data_path` parameter in the `CONFIG` dictionary within the notebooks to point to your CSV file's location.
+3.  Install the required Python libraries:
     ```bash
     pip install pandas numpy matplotlib seaborn scikit-learn
     ```
-4.  Jalankan `01_eda.ipynb` terlebih dahulu untuk melihat wawasan data.
-5.  Jalankan `02_pipeline.ipynb` untuk melatih dan mengevaluasi model.
+4.  Run `01_eda.ipynb` first to explore the data insights.
+5.  Run `02_pipeline.ipynb` to train and evaluate the machine learning model.
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
-*   **Bahasa**: Python 3
+## 🛠️ Technologies Used
+*   **Language**: Python 3
 *   **Data Manipulation**: Pandas, NumPy
 *   **Machine Learning**: Scikit-Learn
 *   **Data Visualization**: Matplotlib, Seaborn
