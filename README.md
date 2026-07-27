@@ -6,6 +6,15 @@ The predictive model is designed to help the company identify which orders are a
 
 ---
 
+## 💾 Dataset
+The dataset used in this project is too large to be uploaded directly to GitHub. You can download the dataset through one of the following links:
+- [Download Dataset from Google Drive](https://drive.google.com/file/d/16ObZFrPc9D3U6vzJlIG3o6U652QJC_Rd/view?usp=sharing)
+- [Original Dataset Source on Kaggle](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis)
+
+Once downloaded, save the `DataCoSupplyChainDataset.csv` file in your Google Drive or adjust the path within the script accordingly.
+
+---
+
 ## 📂 Repository Structure
 
 This repository consists of two main notebooks that separate the exploratory analytics phase from the computational modeling phase:
